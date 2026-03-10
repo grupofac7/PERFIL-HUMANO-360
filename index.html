@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil Humano Completo – Avaliação 360°</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0D0D0D;
+  --paper: #F5F2EB;
+  --surface: #FFFFFF;
+  --muted: #7A7468;
+  --border: #E2DDD4;
+  --D: #B5351A; --D-l: #FAE8E4; --D-m: #D4442A;
+  --I: #C47A1A; --I-l: #FEF3DC; --I-m: #E89820;
+  --S: #1A7A4A; --S-l: #E2F5EC; --S-m: #229A5C;
+  --C: #1A4A8A; --C-l: #E2EBF8; --C-m: #2261C4;
+  --E: #6A1A8A; --E-l: #F2E8FA; --E-m: #8A2AAE;
+  --R: #8A4A1A; --R-l: #FAF0E2; --R-m: #B06020;
+  --M: #1A7A7A; --M-l: #E2F5F5; --M-m: #229898;
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow: 0 6px 30px rgba(0,0,0,0.10);
+  --shadow-lg: 0 16px 60px rgba(0,0,0,0.14);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HEADER ─────────────────────────────────── */
+.app-header {
+  background: var(--ink);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.header-gem {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #D4442A, #C47A1A, #229A5C, #2261C4);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; color: white;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: white; font-weight: 400;
+}
+.header-sub { font-size: 12px; color: #888; }
+.header-right { font-size: 12px; color: #666; letter-spacing: 0.5px; }
+
+/* ── VIEWS ───────────────────────────────────── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── HOME ────────────────────────────────────── */
+.home-wrap {
+  max-width: 900px; margin: 0 auto; padding: 64px 24px 80px;
+}
+.home-eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+}
+.home-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.08;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+.home-h1 em { font-style: italic; font-weight: 400; color: var(--D); }
+.home-lead {
+  font-size: 18px; color: #4A4640; line-height: 1.8;
+  max-width: 620px; margin-bottom: 48px;
+}
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px; margin-bottom: 52px;
+}
+.dim-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  border-left: 4px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dim-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.dim-card.D { border-color: var(--D); }
+.dim-card.I { border-color: var(--I); }
+.dim-card.S { border-color: var(--S); }
+.dim-card.C { border-color: var(--C); }
+.dim-card.E { border-color: var(--E); }
+.dim-card.R { border-color: var(--R); }
+.dim-card.M { border-color: var(--M); }
+.dim-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; margin-bottom: 4px;
+}
+.dim-card.D .dim-letter { color: var(--D); }
+.dim-card.I .dim-letter { color: var(--I); }
+.dim-card.S .dim-letter { color: var(--S); }
+.dim-card.C .dim-letter { color: var(--C); }
+.dim-card.E .dim-letter { color: var(--E); }
+.dim-card.R .dim-letter { color: var(--R); }
+.dim-card.M .dim-letter { color: var(--M); }
+.dim-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.dim-qs { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.dim-desc { font-size: 13px; color: #5A5650; line-height: 1.6; }
+.btn-begin {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--ink); color: white;
+  border: none; border-radius: 100px;
+  padding: 20px 52px; font-family: 'Outfit', sans-serif;
+  font-size: 17px; font-weight: 600; cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.btn-begin:hover {
+  background: #2A2A2A;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.25);
+}
+.home-stats {
+  display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap;
+}
+.stat { }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700; color: var(--ink);
+  line-height: 1;
+}
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* ── FORM – INFO ─────────────────────────────── */
+.form-wrap { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+.form-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; margin-bottom: 6px;
+}
+.form-section-sub { font-size: 15px; color: var(--muted); margin-bottom: 32px; }
+.card {
+  background: white; border-radius: var(--radius);
+  padding: 36px; box-shadow: var(--shadow-sm); margin-bottom: 20px;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.fg { display: flex; flex-direction: column; gap: 7px; margin-bottom: 4px; }
+.fg label {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+.fg input, .fg select, .fg textarea {
+  border: 2px solid var(--border);
+  border-radius: 10px; padding: 13px 16px;
+  font-family: 'Outfit', sans-serif; font-size: 15px;
+  outline: none; transition: border-color 0.2s; background: white;
+  color: var(--ink);
+}
+.fg input:focus, .fg select:focus { border-color: var(--ink); }
+.fg.full { grid-column: 1 / -1; }
+
+/* Likert scale */
+.likert-wrap { margin-top: 10px; }
+.likert-labels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--muted); margin-bottom: 8px; padding: 0 2px;
+}
+.likert-btns { display: flex; gap: 8px; }
+.likert-btn {
+  flex: 1; border: 2px solid var(--border);
+  border-radius: 10px; background: white;
+  padding: 12px 4px; font-family: 'Outfit', sans-serif;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: all 0.17s; color: var(--muted); text-align: center;
+}
+.likert-btn:hover { border-color: #aaa; color: var(--ink); background: #F8F5EE; }
+.likert-btn.sel-1 { background: #FAE8E4; border-color: var(--D); color: var(--D); }
+.likert-btn.sel-2 { background: #FEF3DC; border-color: var(--I); color: var(--I); }
+.likert-btn.sel-3 { background: #f0f0f0; border-color: #888; color: #444; }
+.likert-btn.sel-4 { background: var(--S-l); border-color: var(--S); color: var(--S); }
+.likert-btn.sel-5 { background: var(--C-l); border-color: var(--C); color: var(--C); }
+
+/* ── ASSESSMENT ──────────────────────────────── */
+.assess-wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.assess-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.assess-topbar-left { font-size: 13px; color: var(--muted); }
+.assess-topbar-left strong { color: var(--ink); font-weight: 600; }
+.progress-ring-wrap { position: relative; width: 56px; height: 56px; }
+.progress-ring-wrap svg { transform: rotate(-90deg); }
+.progress-ring-bg { fill: none; stroke: var(--border); stroke-width: 4; }
+.progress-ring-fill {
+  fill: none; stroke: var(--ink); stroke-width: 4;
+  stroke-linecap: round; transition: stroke-dashoffset 0.5s ease;
+}
+.progress-ring-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--ink);
+}
+
+.section-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; margin-bottom: 18px;
+}
+.q-number { font-size: 12px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.5px; }
+.q-text {
+  font-size: 19px; font-weight: 500; line-height: 1.5;
+  margin-bottom: 24px; color: var(--ink);
+}
+.q-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 20px; margin-top: -14px; }
+
+/* Multiple choice options */
+.opts-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.opt-btn {
+  display: flex; align-items: flex-start; gap: 14px;
+  border: 2px solid var(--border); border-radius: 13px;
+  background: white; padding: 16px 18px;
+  cursor: pointer; text-align: left;
+  font-family: 'Outfit', sans-serif; font-size: 15px;
+  line-height: 1.5; color: var(--ink);
+  transition: all 0.17s;
+}
+.opt-btn:hover { border-color: #bbb; background: #FAFAF8; }
+.opt-btn.selected { border-color: var(--ink); background: var(--ink); color: white; }
+.opt-letter {
+  min-width: 26px; height: 26px;
+  border-radius: 7px; background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #666;
+  transition: all 0.17s; flex-shrink: 0; margin-top: 1px;
+}
+.opt-btn.selected .opt-letter { background: rgba(255,255,255,0.15); color: white; }
+
+/* Scale question */
+.scale-q { }
+.scale-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; margin-bottom: 10px;
+  background: white; border-radius: 12px;
+  border: 2px solid var(--border);
+}
+.scale-label { font-size: 14px; flex: 1; line-height: 1.4; }
+.scale-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.scale-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 2px solid var(--border); background: white;
+  font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.17s; color: var(--muted);
+}
+.scale-btn:hover { border-color: #aaa; color: var(--ink); }
+.scale-btn.active { background: var(--ink); border-color: var(--ink); color: white; }
+.scale-legend {
+  display: flex; justify-content: flex-end; gap: 16px;
+  font-size: 11px; color: var(--muted); margin-bottom: 8px; padding-right: 2px;
+}
+
+/* nav */
+.assess-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
+.btn-nav {
+  padding: 13px 28px; border-radius: 100px;
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; border: 2px solid transparent; transition: all 0.2s;
+}
+.btn-back-nav { background: white; color: #555; border-color: var(--border); }
+.btn-back-nav:hover { border-color: #aaa; }
+.btn-next-nav { background: var(--ink); color: white; }
+.btn-next-nav:hover { background: #2A2A2A; transform: translateY(-1px); }
+.btn-next-nav:disabled { background: #CCC; cursor: not-allowed; transform: none; }
+.assess-nav-center { font-size: 13px; color: var(--muted); }
+
+/* ── LOADING ─────────────────────────────────── */
+.loading-screen {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 60vh; gap: 24px;
+}
+.loading-spinner {
+  width: 56px; height: 56px;
+  border: 4px solid var(--border);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-family: 'Playfair Display', serif; font-size: 22px; }
+.loading-sub { font-size: 14px; color: var(--muted); }
+
+/* ── REPORT ──────────────────────────────────── */
+.report-wrap { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+.report-hero {
+  background: var(--ink);
+  border-radius: 22px;
+  padding: 48px;
+  color: white;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.report-hero::before {
+  content: '';
+  position: absolute; right: -80px; top: -80px;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.report-hero::after {
+  content: '';
+  position: absolute; left: 30%; bottom: -60px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,0.02);
+}
+.report-eyebrow { font-size: 11px; letter-spacing: 2px; color: #888; text-transform: uppercase; margin-bottom: 10px; }
+.report-name { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 6px; font-weight: 700; }
+.report-role-line { color: #aaa; font-size: 15px; margin-bottom: 28px; }
+.profile-type-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px; padding: 12px 24px;
+  font-size: 16px; font-weight: 600;
+}
+.report-date { position: absolute; top: 24px; right: 32px; font-size: 12px; color: #666; }
+
+/* Radar */
+.radar-card {
+  background: white; border-radius: var(--radius);
+  padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 20px;
+  text-align: center;
+}
+.radar-title {
+  font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 24px; text-align: left;
+}
+.radar-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; align-items: center; }
+.radar-legend { display: flex; flex-direction: column; gap: 10px; }
+.radar-legend-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.radar-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+/* Score bars */
+.score-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;
+}
+.score-card {
+  background: white; border-radius: 14px; padding: 20px;
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid transparent;
+}
+.score-card.D { border-color: var(--D); }
+.score-card.I { border-color: var(--I); }
+.score-card.S { border-color: var(--S); }
+.score-card.C { border-color: var(--C); }
+.score-card.E { border-color: var(--E); }
+.score-card.R { border-color: var(--R); }
+.score-card.M { border-color: var(--M); }
+.sc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sc-letter {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: white;
+}
+.score-card.D .sc-letter { background: var(--D); }
+.score-card.I .sc-letter { background: var(--I); }
+.score-card.S .sc-letter { background: var(--S); }
+.score-card.C .sc-letter { background: var(--C); }
+.score-card.E .sc-letter { background: var(--E); }
+.score-card.R .sc-letter { background: var(--R); }
+.score-card.M .sc-letter { background: var(--M); }
+.sc-name { font-size: 14px; font-weight: 600; }
+.sc-sub { font-size: 11px; color: var(--muted); }
+.sc-pct { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; margin-bottom: 6px; }
+.score-card.D .sc-pct { color: var(--D); }
+.score-card.I .sc-pct { color: var(--I); }
+.score-card.S .sc-pct { color: var(--S); }
+.score-card.C .sc-pct { color: var(--C); }
+.score-card.E .sc-pct { color: var(--E); }
+.score-card.R .sc-pct { color: var(--R); }
+.score-card.M .sc-pct { color: var(--M); }
+.sc-bar { height: 6px; background: var(--border); border-radius: 100px; overflow: hidden; }
+.sc-bar-fill { height: 100%; border-radius: 100px; transition: width 1.2s ease; }
+.score-card.D .sc-bar-fill { background: var(--D); }
+.score-card.I .sc-bar-fill { background: var(--I); }
+.score-card.S .sc-bar-fill { background: var(--S); }
+.score-card.C .sc-bar-fill { background: var(--C); }
+.score-card.E .sc-bar-fill { background: var(--E); }
+.score-card.R .sc-bar-fill { background: var(--R); }
+.score-card.M .sc-bar-fill { background: var(--M); }
+.sc-level { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Report sections */
+.r-section {
+  background: white; border-radius: var(--radius);
+  padding: 36px; box-shadow: var(--shadow-sm); margin-bottom: 20px;
+}
+.r-section-title {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
+}
+.r-tag {
+  font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  padding: 4px 12px; border-radius: 100px; color: white;
+}
+.r-p { font-size: 15px; line-height: 1.85; color: #3A3830; margin-bottom: 14px; }
+.r-p:last-child { margin-bottom: 0; }
+
+.trait-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip {
+  padding: 6px 14px; border-radius: 100px;
+  font-size: 13px; font-weight: 500; border: 1.5px solid transparent;
+}
+.chip.D { background: var(--D-l); color: var(--D); border-color: var(--D); }
+.chip.I { background: var(--I-l); color: var(--I); border-color: var(--I); }
+.chip.S { background: var(--S-l); color: var(--S); border-color: var(--S); }
+.chip.C { background: var(--C-l); color: var(--C); border-color: var(--C); }
+.chip.E { background: var(--E-l); color: var(--E); border-color: var(--E); }
+.chip.R { background: var(--R-l); color: var(--R); border-color: var(--R); }
+.chip.M { background: var(--M-l); color: var(--M); border-color: var(--M); }
+.chip.neutral { background: #F0EDE7; color: #555; border-color: #ccc; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+.col-box { background: #F8F5EE; border-radius: 12px; padding: 20px; }
+.col-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.col-box ul { list-style: none; }
+.col-box ul li { font-size: 13px; line-height: 1.7; color: #4A4640; }
+.col-box ul li::before { margin-right: 6px; }
+.col-box.plus h4 { color: var(--S); }
+.col-box.minus h4 { color: var(--D); }
+.col-box.plus ul li::before { content: '✓'; color: var(--S); font-weight: 700; }
+.col-box.minus ul li::before { content: '△'; color: var(--D); font-weight: 700; }
+
+.tip-items { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.tip-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #F8F5EE; border-radius: 12px; padding: 16px 18px;
+}
+.tip-icon { font-size: 20px; flex-shrink: 0; }
+.tip-text { font-size: 14px; line-height: 1.65; color: #3A3830; }
+
+.compat-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.compat-row {
+  display: flex; align-items: center; gap: 14px;
+  background: #F8F5EE; border-radius: 12px; padding: 14px 18px;
+  font-size: 14px;
+}
+.compat-tag {
+  font-size: 12px; font-weight: 700; padding: 3px 10px;
+  border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+}
+.compat-tag.great { background: var(--S-l); color: var(--S); }
+.compat-tag.good { background: var(--C-l); color: var(--C); }
+.compat-tag.challenging { background: var(--D-l); color: var(--D); }
+
+/* Career */
+.career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; margin-top: 12px; }
+.career-card {
+  background: var(--paper); border-radius: 12px; padding: 18px;
+  border: 1.5px solid var(--border);
+}
+.career-card h5 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.career-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Score gauge */
+.gauge-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.gauge-label { width: 180px; font-size: 13px; color: #4A4640; flex-shrink: 0; }
+.gauge-track { flex: 1; height: 10px; background: var(--border); border-radius: 100px; overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 100px; }
+.gauge-val { width: 38px; text-align: right; font-size: 13px; font-weight: 700; color: #444; }
+
+/* Actions */
+.report-actions {
+  display: flex; gap: 12px; justify-content: center;
+  margin-top: 36px; flex-wrap: wrap;
+}
+.btn-action {
+  padding: 14px 30px; border-radius: 100px;
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; border: 2px solid transparent; transition: all 0.2s;
+}
+.btn-primary-action { background: var(--ink); color: white; }
+.btn-primary-action:hover { background: #2A2A2A; transform: translateY(-1px); }
+.btn-secondary-action { background: white; color: var(--ink); border-color: var(--border); }
+.btn-secondary-action:hover { border-color: #aaa; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.45s ease both; }
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .score-grid { grid-template-columns: 1fr; }
+  .home-h1 { font-size: 34px; }
+  .app-header { padding: 0 20px; }
+  .report-hero { padding: 28px; }
+  .report-name { font-size: 30px; }
+  .dimensions-grid { grid-template-columns: 1fr 1fr; }
+  .home-stats { gap: 24px; }
+}
+
+@media print {
+  .app-header, .report-actions { display: none !important; }
+  #view-report { display: block !important; }
+  .view { display: none !important; }
+  #view-report { display: block !important; }
+  body { background: white; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-brand">
+    <div class="header-gem">H</div>
+    <div>
+      <div class="header-title">Perfil Humano 360°</div>
+      <div class="header-sub">Avaliação Comportamental Completa</div>
+    </div>
+  </div>
+  <div class="header-right">Metodologia DISC Expandida + IE + Valores</div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- HOME -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="view-home" class="view active">
+  <div class="home-wrap">
+    <div class="home-eyebrow fade-up">Avaliação Comportamental Científica</div>
+    <h1 class="home-h1 fade-up delay-1">Mapeie o <em>perfil completo</em><br>do ser humano</h1>
+    <p class="home-lead fade-up delay-2">
+      100 questões que revelam quem a pessoa realmente é — como pensa, lidera, se relaciona, lida com pressão e contribui para resultados. Relatório profissional completo ao final.
+    </p>
+
+    <div class="dimensions-grid fade-up delay-3">
+      <div class="dim-card D">
+        <div class="dim-letter">D</div>
+        <div class="dim-name">Dominância</div>
+        <div class="dim-qs">16 questões</div>
+        <div class="dim-desc">Assertividade, liderança, foco em resultados e tomada de decisão sob pressão.</div>
+      </div>
+      <div class="dim-card I">
+        <div class="dim-letter">I</div>
+        <div class="dim-name">Influência</div>
+        <div class="dim-qs">16 questões</div>
+        <div class="dim-desc">Comunicação, entusiasmo, persuasão e capacidade de engajar pessoas.</div>
+      </div>
+      <div class="dim-card S">
+        <div class="dim-letter">S</div>
+        <div class="dim-name">Estabilidade</div>
+        <div class="dim-qs">16 questões</div>
+        <div class="dim-desc">Paciência, lealdade, consistência, empatia e suporte à equipe.</div>
+      </div>
+      <div class="dim-card C">
+        <div class="dim-letter">C</div>
+        <div class="dim-name">Conformidade</div>
+        <div class="dim-qs">16 questões</div>
+        <div class="dim-desc">Análise, precisão, qualidade, processos e pensamento crítico.</div>
+      </div>
+      <div class="dim-card E">
+        <div class="dim-letter">IE</div>
+        <div class="dim-name">Inteligência Emocional</div>
+        <div class="dim-qs">20 questões</div>
+        <div class="dim-desc">Autoconhecimento, autoregulação, empatia e habilidades sociais.</div>
+      </div>
+      <div class="dim-card R">
+        <div class="dim-letter">V</div>
+        <div class="dim-name">Valores & Propósito</div>
+        <div class="dim-qs">8 questões</div>
+        <div class="dim-desc">O que motiva profundamente, crenças e alinhamento com a cultura.</div>
+      </div>
+      <div class="dim-card M">
+        <div class="dim-letter">R</div>
+        <div class="dim-name">Resiliência</div>
+        <div class="dim-qs">8 questões</div>
+        <div class="dim-desc">Capacidade de recuperação, gestão de estresse e adaptabilidade.</div>
+      </div>
+    </div>
+
+    <button class="btn-begin fade-up delay-4" onclick="goTo('view-info')">
+      Iniciar Avaliação Completa →
+    </button>
+
+    <div class="home-stats fade-up delay-4">
+      <div class="stat">
+        <div class="stat-num">100</div>
+        <div class="stat-label">Questões</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Dimensões</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">~20</div>
+        <div class="stat-label">Minutos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Relatório Completo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- INFO FORM -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="view-info" class="view">
+  <div class="form-wrap">
+    <div class="form-section-title fade-up">Dados do Colaborador</div>
+    <div class="form-section-sub fade-up">Estas informações aparecerão no relatório final.</div>
+    <div class="card fade-up">
+      <div class="form-grid">
+        <div class="fg"><label>Nome Completo *</label><input id="fi-name" type="text" placeholder="Maria Aparecida Santos"></div>
+        <div class="fg"><label>Cargo / Função *</label><input id="fi-role" type="text" placeholder="Gerente Comercial"></div>
+        <div class="fg"><label>Departamento</label><input id="fi-dept" type="text" placeholder="Vendas"></div>
+        <div class="fg"><label>Empresa</label><input id="fi-company" type="text" placeholder="Empresa S.A."></div>
+        <div class="fg"><label>E-mail</label><input id="fi-email" type="email" placeholder="maria@empresa.com"></div>
+        <div class="fg"><label>Tempo na empresa</label>
+          <select id="fi-tenure">
+            <option value="">Selecione</option>
+            <option>Menos de 6 meses</option>
+            <option>6 meses a 1 ano</option>
+            <option>1 a 3 anos</option>
+            <option>3 a 5 anos</option>
+            <option>Mais de 5 anos</option>
+          </select>
+        </div>
+        <div class="fg full"><label>Avaliador / Gestor responsável</label><input id="fi-manager" type="text" placeholder="João Silva – Diretor Comercial"></div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:8px;">
+      <button class="btn-nav btn-back-nav" onclick="goTo('view-home')">← Voltar</button>
+      <button class="btn-nav btn-next-nav" onclick="beginAssessment()">Iniciar Avaliação →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- ASSESSMENT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="view-assess" class="view">
+  <div class="assess-wrap">
+    <div class="assess-topbar">
+      <div class="assess-topbar-left">
+        <strong id="assess-section-label">Seção 1</strong> &nbsp;·&nbsp; <span id="assess-q-label">Questão 1 de 100</span>
+      </div>
+      <div class="progress-ring-wrap">
+        <svg width="56" height="56" viewBox="0 0 56 56">
+          <circle class="progress-ring-bg" cx="28" cy="28" r="23"/>
+          <circle class="progress-ring-fill" id="progress-ring" cx="28" cy="28" r="23"
+            stroke-dasharray="144.5" stroke-dashoffset="144.5"/>
+        </svg>
+        <div class="progress-ring-text" id="progress-ring-pct">0%</div>
+      </div>
+    </div>
+    <div id="assess-content" class="card fade-up"></div>
+    <div class="assess-nav">
+      <button class="btn-nav btn-back-nav" id="btn-q-back" onclick="prevBlock()">← Anterior</button>
+      <div class="assess-nav-center" id="nav-center-info"></div>
+      <button class="btn-nav btn-next-nav" id="btn-q-next" onclick="nextBlock()">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="view-loading" class="view">
+  <div class="loading-screen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Analisando seu perfil…</div>
+    <div class="loading-sub">Calculando as 7 dimensões comportamentais</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- REPORT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="view-report" class="view">
+  <div class="report-wrap" id="report-content"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA – 100 QUESTIONS across 7 dimensions
+// Type: "choice" (select one of 4) or "scale" (1-5 per statement)
+// ══════════════════════════════════════════════
+const DIMS = {
+  D: { name: 'Dominância', color: '#B5351A', light: '#FAE8E4' },
+  I: { name: 'Influência', color: '#C47A1A', light: '#FEF3DC' },
+  S: { name: 'Estabilidade', color: '#1A7A4A', light: '#E2F5EC' },
+  C: { name: 'Conformidade', color: '#1A4A8A', light: '#E2EBF8' },
+  E: { name: 'Inteligência Emocional', color: '#6A1A8A', light: '#F2E8FA' },
+  R: { name: 'Resiliência', color: '#8A4A1A', light: '#FAF0E2' },
+  M: { name: 'Valores & Propósito', color: '#1A7A7A', light: '#E2F5F5' },
+};
+
+// Blocks: each block is shown on one screen
+// Choice block: type:'choice', dim, text, opts:[{text,score,dim?}]
+// Scale block: type:'scale', items:[{text,dim,reverse?}]
+const BLOCKS = [
+  // ── DOMINÂNCIA 1-4 (choice blocks) ──────────────────
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Quando recebo uma tarefa urgente e desafiadora, minha reação imediata é:',
+    opts:[
+      {t:'Agir imediatamente, assumindo o controle da situação', s:5},
+      {t:'Conversar com a equipe para definir o melhor caminho juntos', s:2},
+      {t:'Planejar cada etapa antes de começar qualquer ação', s:3},
+      {t:'Buscar referências e dados para tomar a decisão mais segura', s:1},
+    ]},
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Em uma reunião onde o grupo está travado sem decisão, eu costumo:',
+    opts:[
+      {t:'Tomar a frente e propor uma direção clara, mesmo sem consenso total', s:5},
+      {t:'Animar o grupo com entusiasmo para destravar a situação', s:2},
+      {t:'Esperar que alguém mais sênior conduza o processo', s:1},
+      {t:'Sugerir uma estrutura de análise para avaliar as opções', s:3},
+    ]},
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Quando penso em conquistas profissionais, o que mais me satisfaz é:',
+    opts:[
+      {t:'Superar metas difíceis e resultados que outros achavam impossíveis', s:5},
+      {t:'Inspirar e desenvolver pessoas ao longo do caminho', s:2},
+      {t:'Construir algo duradouro com estabilidade e consistência', s:3},
+      {t:'Criar sistemas e processos de alta qualidade que perdurem', s:4},
+    ]},
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Minha relação com autoridade e hierarquia é:',
+    opts:[
+      {t:'Questiono autoridade quando acredito que estou certo e não tenho medo do conflito', s:5},
+      {t:'Respeito, mas influencio a liderança com persuasão e relacionamento', s:3},
+      {t:'Valorizo a hierarquia como estrutura necessária para a harmonia', s:2},
+      {t:'Sigo as regras estabelecidas, pois são importantes para a ordem', s:1},
+    ]},
+
+  // scale block – D (4 items = 4 questões)
+  { section:'Dominância (DISC – D)', type:'scale',
+    instruction:'Avalie o quanto cada afirmação descreve você (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Prefiro liderar do que ser liderado na maioria das situações', dim:'D'},
+      {t:'Tomo decisões rápidas mesmo com informações incompletas', dim:'D'},
+      {t:'Não tenho medo de confrontar pessoas quando necessário', dim:'D'},
+      {t:'Fico facilmente frustrado quando as coisas avançam devagar demais', dim:'D'},
+    ]},
+
+  // mais 4 choice – D
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Quando algo vai errado em um projeto sob minha responsabilidade:',
+    opts:[
+      {t:'Assumo o problema, tomo o controle e resolvo rapidamente', s:5},
+      {t:'Motivo a equipe a se unir para superar o obstáculo juntos', s:3},
+      {t:'Analiso profundamente a causa raiz antes de agir', s:2},
+      {t:'Busco apoio de quem tem mais experiência na área', s:1},
+    ]},
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Ao definir metas para mim ou minha equipe, eu prefiro:',
+    opts:[
+      {t:'Metas ousadas que desafiem o limite do que achamos possível', s:5},
+      {t:'Metas inspiradoras que energizem e motivem as pessoas', s:3},
+      {t:'Metas realistas que possamos atingir com segurança', s:2},
+      {t:'Metas precisas com métricas claras e critérios de qualidade', s:4},
+    ]},
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Em situações de alto risco, minha postura é:',
+    opts:[
+      {t:'Aceito o risco se a recompensa valer a pena – é isso que me motiva', s:5},
+      {t:'Aceito riscos se puder contar com apoio e parceria da equipe', s:3},
+      {t:'Prefiro minimizar riscos e garantir estabilidade antes de avançar', s:2},
+      {t:'Calculo e analiso os riscos detalhadamente antes de qualquer passo', s:1},
+    ]},
+  { section:'Dominância (DISC – D)', type:'choice', dim:'D',
+    text:'Quando alguém discorda frontalmente de mim em público:',
+    opts:[
+      {t:'Defendo meu ponto com firmeza e não recuo facilmente', s:5},
+      {t:'Busco transformar o conflito em diálogo positivo', s:3},
+      {t:'Evito confronto direto e prefiro resolver em particular depois', s:2},
+      {t:'Analiso se os argumentos contrários têm base sólida antes de responder', s:4},
+    ]},
+
+  // ── INFLUÊNCIA 1-4 (choice) ──────────────────────────
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Em um evento de networking ou confraternização profissional, eu:',
+    opts:[
+      {t:'Adoro – falo com muita gente, crio conexões e saio energizado', s:5},
+      {t:'Participo bem, mas prefiro conversas profundas com poucas pessoas', s:3},
+      {t:'Fico mais confortável em grupos menores que já conheço', s:2},
+      {t:'Prefiro evitar – gasto energia e prefiro ambientes mais previsíveis', s:1},
+    ]},
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Quando preciso convencer alguém de uma ideia, meu estilo é:',
+    opts:[
+      {t:'Uso entusiasmo, histórias e conexão emocional para persuadir', s:5},
+      {t:'Apresento argumentos sólidos e dados concretos para embasar', s:2},
+      {t:'Construo confiança ao longo do tempo e mostro resultados práticos', s:3},
+      {t:'Pressiono de forma direta, mostrando por que é a melhor decisão', s:4},
+    ]},
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Receber reconhecimento público pelo meu trabalho me faz sentir:',
+    opts:[
+      {t:'Muito bem – gosto da visibilidade e que as pessoas saibam do meu esforço', s:5},
+      {t:'Bem, mas prefiro que o resultado fale por si mesmo', s:2},
+      {t:'Bem, mas o reconhecimento mais importante é da equipe e não só meu', s:3},
+      {t:'Bem, desde que seja baseado em fatos concretos e não exagerado', s:1},
+    ]},
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Meu estilo natural de comunicação é:',
+    opts:[
+      {t:'Expressivo, animado, uso humor e histórias com frequência', s:5},
+      {t:'Direto e objetivo, prefiro ir ao ponto sem rodeios', s:4},
+      {t:'Calmo, atencioso e cuidadoso com as palavras que uso', s:2},
+      {t:'Formal, preciso e baseado em fatos e evidências', s:1},
+    ]},
+
+  // scale – I
+  { section:'Influência (DISC – I)', type:'scale',
+    instruction:'Avalie o quanto cada afirmação descreve você (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Fico energizado após interações sociais intensas', dim:'I'},
+      {t:'Sou naturalmente otimista mesmo em situações adversas', dim:'I'},
+      {t:'Tenho facilidade em fazer pessoas diferentes se sentirem à vontade', dim:'I'},
+      {t:'Às vezes me perco em conversas e esqueço o foco principal', dim:'I', r:true},
+    ]},
+
+  // mais choice – I
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Quando apresento uma ideia nova para a equipe, eu:',
+    opts:[
+      {t:'Começo pela visão empolgante e contagio as pessoas com energia', s:5},
+      {t:'Apresento dados e análises que sustentam a proposta', s:1},
+      {t:'Mostro como vai beneficiar cada pessoa da equipe', s:3},
+      {t:'Apresento um plano estruturado com etapas e responsabilidades', s:2},
+    ]},
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Em relação ao meu círculo social no trabalho:',
+    opts:[
+      {t:'Tenho muitas conexões em vários times e gosto de ampliar sempre', s:5},
+      {t:'Tenho poucos mas muito sólidos relacionamentos de longo prazo', s:2},
+      {t:'Prefiro relações funcionais e profissionais bem definidas', s:1},
+      {t:'Construo relações conforme a necessidade do trabalho', s:3},
+    ]},
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Minha reação quando preciso fazer uma apresentação para muitas pessoas:',
+    opts:[
+      {t:'Adoro! Me sinto no meu elemento na frente de uma audiência', s:5},
+      {t:'Fico confortável desde que esteja bem preparado com os dados', s:2},
+      {t:'Prefiro apresentações menores onde posso interagir mais', s:3},
+      {t:'Me sinto desconfortável – prefiro relatórios escritos ao invés', s:1},
+    ]},
+  { section:'Influência (DISC – I)', type:'choice', dim:'I',
+    text:'Quando a equipe está desanimada ou em baixo rendimento, eu costumo:',
+    opts:[
+      {t:'Ser o catalisador de energia – uso humor, motivação e entusiasmo', s:5},
+      {t:'Liderar pelo exemplo, focando em resultados concretos', s:4},
+      {t:'Oferecer apoio emocional individual a cada pessoa', s:2},
+      {t:'Analisar as causas do problema e propor soluções sistemáticas', s:1},
+    ]},
+
+  // ── ESTABILIDADE (choice) ────────────────────────────
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Minha relação com mudanças no trabalho é:',
+    opts:[
+      {t:'Prefiro mudanças graduais com tempo de adaptação adequado', s:5},
+      {t:'Abraço mudanças com entusiasmo e vejo como oportunidade', s:2},
+      {t:'Depende – aceito bem se tiver impacto positivo nos resultados', s:3},
+      {t:'Avalio cuidadosamente os impactos antes de aceitar qualquer mudança', s:4},
+    ]},
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'No ambiente de trabalho, o que mais valorizo é:',
+    opts:[
+      {t:'Harmonia nas relações, confiança mútua e ambiente tranquilo', s:5},
+      {t:'Energia, dinâmica e muita interação com pessoas diferentes', s:2},
+      {t:'Autonomia para agir com rapidez e obter resultados', s:1},
+      {t:'Processos claros, qualidade e excelência no que faço', s:3},
+    ]},
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Quando um colega está passando por dificuldades pessoais, minha postura é:',
+    opts:[
+      {t:'Ofereço apoio emocional, ouço com atenção e estou presente', s:5},
+      {t:'Animo e motivo com energia positiva e palavras de incentivo', s:3},
+      {t:'Ofereço soluções práticas para resolver o problema rapidamente', s:1},
+      {t:'Respeito o espaço da pessoa e ofereço ajuda quando solicitado', s:2},
+    ]},
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Quando preciso encerrar um relacionamento profissional (demissão, parceria):',
+    opts:[
+      {t:'Fico muito desconfortável – me preocupo muito com o impacto na pessoa', s:5},
+      {t:'Sou empático, mas consigo ser objetivo e direto quando necessário', s:3},
+      {t:'Faço de forma direta e sem rodeios – é um processo, não pessoal', s:1},
+      {t:'Analiso bem a situação e preparo uma comunicação estruturada', s:2},
+    ]},
+
+  // scale – S
+  { section:'Estabilidade (DISC – S)', type:'scale',
+    instruction:'Avalie o quanto cada afirmação descreve você (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Prefiro rotinas previsíveis a ambientes caóticos e imprevisíveis', dim:'S'},
+      {t:'Tenho dificuldade em dizer não para colegas que pedem minha ajuda', dim:'S'},
+      {t:'Sou conhecido por ser uma pessoa confiável e consistente', dim:'S'},
+      {t:'Evito expressar minha opinião quando sei que pode gerar conflito', dim:'S'},
+    ]},
+
+  // mais choice – S
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Meu tempo médio de permanência em empregos reflete que:',
+    opts:[
+      {t:'Valorizo estabilidade e construo relacionamentos de longo prazo nos times', s:5},
+      {t:'Fico enquanto houver oportunidade de crescimento e novas conexões', s:3},
+      {t:'Fico enquanto houver desafios e resultados expressivos para conquistar', s:1},
+      {t:'Fico enquanto os processos e padrão de qualidade me satisfizerem', s:2},
+    ]},
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Em uma equipe multidisciplinar, meu papel natural é:',
+    opts:[
+      {t:'O elo emocional – garanto harmonia, suporte e coesão do grupo', s:5},
+      {t:'O animador – crio energia, engajamento e motivação constante', s:3},
+      {t:'O executor – assumo liderança e empurro para resultados concretos', s:1},
+      {t:'O planejador – estruturo processos e garanto qualidade na entrega', s:2},
+    ]},
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Quando a equipe entra em conflito, minha reação instintiva é:',
+    opts:[
+      {t:'Mediar o conflito, buscando um ponto de harmonia para todos', s:5},
+      {t:'Usar o humor e leveza para desacelerar a tensão', s:3},
+      {t:'Tomar partido do que acredito ser certo e defender com firmeza', s:1},
+      {t:'Analisar os fatos objetivamente e propor uma solução lógica', s:2},
+    ]},
+  { section:'Estabilidade (DISC – S)', type:'choice', dim:'S',
+    text:'Meu estilo de aprender é:',
+    opts:[
+      {t:'Observar, absorver bem e aplicar com segurança quando me sentir pronto', s:5},
+      {t:'Aprender interagindo com pessoas e trocando experiências em grupo', s:3},
+      {t:'Na prática imediata – aprendo fazendo e ajustando no caminho', s:1},
+      {t:'Estudar profundamente a teoria antes de qualquer aplicação prática', s:2},
+    ]},
+
+  // ── CONFORMIDADE (choice + scale) ───────────────────
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Quando entrego um trabalho, minha maior preocupação é:',
+    opts:[
+      {t:'Garantir que está absolutamente correto e sem erros', s:5},
+      {t:'Que as pessoas gostem e se sintam bem com o resultado', s:3},
+      {t:'Que foi entregue dentro do prazo e impactou os resultados', s:1},
+      {t:'Que o processo foi claro e todos entenderam o caminho', s:2},
+    ]},
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Minha relação com dados e informações é:',
+    opts:[
+      {t:'Preciso de dados completos e confiáveis antes de qualquer decisão', s:5},
+      {t:'Uso dados como suporte, mas confio muito na minha intuição', s:3},
+      {t:'Prefiro dados sobre impacto nas pessoas e no clima organizacional', s:2},
+      {t:'Foco nos dados de resultado – o que importa é o que foi alcançado', s:1},
+    ]},
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Quando identifico um erro em um processo ou relatório importante:',
+    opts:[
+      {t:'Sinto necessidade de corrigir imediatamente, mesmo que não seja minha área', s:5},
+      {t:'Comunico de forma amigável e colaborativa para quem seja responsável', s:3},
+      {t:'Aponto de forma direta e objetiva, esperando ação rápida', s:1},
+      {t:'Registro e escalo para o responsável com dados e evidências claras', s:4},
+    ]},
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Em relação a regras, normas e procedimentos, meu perfil é:',
+    opts:[
+      {t:'Sigo com rigor – regras existem para garantir qualidade e ordem', s:5},
+      {t:'Respeito as regras, mas coloco pessoas acima de procedimentos', s:3},
+      {t:'Questiono regras que atrapalham resultados e eficiência', s:1},
+      {t:'Sigo quando fazem sentido, mas proponho melhorias quando vejo falhas', s:4},
+    ]},
+
+  // scale – C
+  { section:'Conformidade (DISC – C)', type:'scale',
+    instruction:'Avalie o quanto cada afirmação descreve você (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Tenho dificuldade em tomar decisões quando não tenho dados suficientes', dim:'C'},
+      {t:'Prefiro fazer algo do jeito certo a fazer rapidamente com qualidade inferior', dim:'C'},
+      {t:'Costumo identificar erros e inconsistências que outros não percebem', dim:'C'},
+      {t:'Me incomoda quando as pessoas não seguem os processos estabelecidos', dim:'C'},
+    ]},
+
+  // mais choice – C
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Quando recebo um feedback crítico sobre meu trabalho, minha reação é:',
+    opts:[
+      {t:'Analiso se tem base lógica – se tiver, aceito; se não, questiono com dados', s:5},
+      {t:'Fico um pouco abalado emocionalmente, mas busco entender a percepção', s:3},
+      {t:'Aceito rapidamente e sigo em frente focado na solução', s:2},
+      {t:'Peço exemplos concretos para entender o que precisa melhorar', s:4},
+    ]},
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Minha abordagem para resolver problemas complexos é:',
+    opts:[
+      {t:'Investigar a fundo, estruturar hipóteses e analisar cada variável', s:5},
+      {t:'Conversar com pessoas diferentes e coletar perspectivas variadas', s:3},
+      {t:'Agir e testar soluções rapidamente, ajustando no caminho', s:1},
+      {t:'Definir o problema claramente e criar um plano antes de executar', s:2},
+    ]},
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Meu maior medo profissional é:',
+    opts:[
+      {t:'Entregar algo de baixa qualidade ou com erros que comprometam minha reputação', s:5},
+      {t:'Não ser apreciado ou não ter bom relacionamento com as pessoas ao redor', s:3},
+      {t:'Não alcançar os resultados e metas definidas para mim', s:1},
+      {t:'Perder o controle de uma situação importante por falta de planejamento', s:2},
+    ]},
+  { section:'Conformidade (DISC – C)', type:'choice', dim:'C',
+    text:'Ao planejar um projeto, minha abordagem natural é:',
+    opts:[
+      {t:'Detalhar cada etapa, riscos, responsáveis, prazos e critérios de qualidade', s:5},
+      {t:'Criar uma visão inspiradora e deixar os detalhes para a execução', s:2},
+      {t:'Definir metas claras e métricas, delegando o planejamento detalhado', s:1},
+      {t:'Envolver as pessoas no planejamento para garantir comprometimento', s:3},
+    ]},
+
+  // ── INTELIGÊNCIA EMOCIONAL (scale blocks) ───────────
+  { section:'Inteligência Emocional', type:'scale',
+    instruction:'Autoconhecimento Emocional – Avalie cada afirmação (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Consigo identificar com precisão quais emoções estou sentindo no momento', dim:'E'},
+      {t:'Entendo como minhas emoções influenciam minhas decisões e comportamentos', dim:'E'},
+      {t:'Reconheço meus gatilhos emocionais antes de reagir a eles', dim:'E'},
+      {t:'Tenho clareza sobre meus valores e o que é inegociável para mim', dim:'E'},
+    ]},
+  { section:'Inteligência Emocional', type:'scale',
+    instruction:'Autorregulação – Avalie cada afirmação (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Consigo manter a calma em situações de alta pressão e conflito', dim:'E'},
+      {t:'Quando cometo um erro, me recupero rapidamente sem me punir excessivamente', dim:'E'},
+      {t:'Consigo adiar gratificação imediata quando sei que o resultado a longo prazo será melhor', dim:'E'},
+      {t:'Adapto meu comportamento conforme as necessidades da situação', dim:'E'},
+    ]},
+  { section:'Inteligência Emocional', type:'scale',
+    instruction:'Empatia – Avalie cada afirmação (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Percebo quando alguém está em dificuldade mesmo sem falar nada', dim:'E'},
+      {t:'Consigo me colocar genuinamente no lugar de pessoas muito diferentes de mim', dim:'E'},
+      {t:'Adapto minha comunicação conforme o estado emocional da pessoa com quem falo', dim:'E'},
+      {t:'Ouço as pessoas sem interrompê-las e sem já formular minha resposta enquanto falam', dim:'E'},
+    ]},
+  { section:'Inteligência Emocional', type:'scale',
+    instruction:'Habilidades Sociais – Avalie cada afirmação (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Consigo influenciar pessoas sem precisar de autoridade formal', dim:'E'},
+      {t:'Gerencio conflitos de forma construtiva, buscando soluções que beneficiem todos', dim:'E'},
+      {t:'Construo e mantenho redes de relacionamento profissional com facilidade', dim:'E'},
+      {t:'Dou feedbacks difíceis de forma que a pessoa os receba positivamente', dim:'E'},
+    ]},
+
+  // choice – IE (misturado)
+  { section:'Inteligência Emocional', type:'choice', dim:'E',
+    text:'Quando percebo que tomei uma decisão errada que impactou negativamente a equipe:',
+    opts:[
+      {t:'Reconheço o erro, peço desculpas genuínas e tomo ação corretiva imediata', s:5},
+      {t:'Fico desconfortável mas consigo assumir e aprender com o erro', s:4},
+      {t:'Fico na defensiva inicialmente, mas depois consigo refletir com calma', s:2},
+      {t:'Foco imediatamente na solução, sem me apegar ao que não pode ser mudado', s:3},
+    ]},
+  { section:'Inteligência Emocional', type:'choice', dim:'E',
+    text:'Em uma situação de alto conflito emocional na equipe, minha postura é:',
+    opts:[
+      {t:'Permaneço emocionalmente estável e ajudo o grupo a processar o conflito', s:5},
+      {t:'Sinto a tensão mas consigo manter a objetividade nas soluções', s:4},
+      {t:'Fico também emocionado mas busco o diálogo construtivo', s:3},
+      {t:'Prefiro me afastar até as emoções baixarem para então dialogar', s:2},
+    ]},
+
+  // ── RESILIÊNCIA (scale + choice) ────────────────────
+  { section:'Resiliência & Gestão do Estresse', type:'scale',
+    instruction:'Avalie cada afirmação (1 = Discordo totalmente · 5 = Concordo totalmente)',
+    items:[
+      {t:'Me recupero rapidamente após situações de fracasso ou decepção', dim:'R'},
+      {t:'Consigo trabalhar com alta performance mesmo sob pressão intensa', dim:'R'},
+      {t:'Mantenho o otimismo e perspectiva positiva em tempos de crise', dim:'R'},
+      {t:'Tenho rituais e estratégias claras para gerenciar meu estresse', dim:'R'},
+    ]},
+  { section:'Resiliência & Gestão do Estresse', type:'choice', dim:'R',
+    text:'Quando enfrento um fracasso significativo (meta não atingida, projeto frustrado):',
+    opts:[
+      {t:'Processo rapidamente, extraio os aprendizados e sigo em frente com energia', s:5},
+      {t:'Levo um tempo para processar, mas me recupero com apoio de pessoas próximas', s:4},
+      {t:'Fico impactado por um período mas a análise do que deu errado me ajuda a superar', s:3},
+      {t:'Tenho dificuldade em superar, o fracasso fica presente por muito tempo', s:1},
+    ]},
+  { section:'Resiliência & Gestão do Estresse', type:'choice', dim:'R',
+    text:'Minha estratégia principal para lidar com períodos de alta pressão no trabalho é:',
+    opts:[
+      {t:'Mantenho foco total nos resultados e uso a pressão como combustível', s:5},
+      {t:'Busco apoio social, converso com pessoas de confiança e divido o peso', s:4},
+      {t:'Planejo e organizo minhas prioridades para recuperar o senso de controle', s:3},
+      {t:'Cuido do meu autocuidado (sono, exercício, pausas) como base de resiliência', s:4},
+    ]},
+
+  // ── VALORES & PROPÓSITO (scale) ──────────────────────
+  { section:'Valores & Propósito', type:'scale',
+    instruction:'O quanto cada fator é importante para seu engajamento profissional? (1 = Nada importante · 5 = Extremamente importante)',
+    items:[
+      {t:'Sentir que meu trabalho tem impacto real na vida de outras pessoas', dim:'M'},
+      {t:'Ter autonomia e independência para tomar decisões sem microgestão', dim:'M'},
+      {t:'Trabalhar em um ambiente com cultura de alta performance e excelência', dim:'M'},
+      {t:'Ter estabilidade, segurança e previsibilidade na minha carreira', dim:'M'},
+    ]},
+  { section:'Valores & Propósito', type:'scale',
+    instruction:'O quanto cada fator é importante para seu engajamento profissional? (1 = Nada importante · 5 = Extremamente importante)',
+    items:[
+      {t:'Pertencer a uma empresa cujos valores estejam alinhados com os meus', dim:'M'},
+      {t:'Ter oportunidade constante de aprender, crescer e me desenvolver', dim:'M'},
+      {t:'Ser reconhecido e valorizado pelas minhas contribuições', dim:'M'},
+      {t:'Ter um líder que confio, respeito e que me inspira a crescer', dim:'M'},
+    ]},
+];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let state = {
+  name:'', role:'', dept:'', company:'', email:'', tenure:'', manager:'',
+  blockIdx: 0,
+  answers: {}, // blockIdx -> answer data
+};
+
+const totalQ = 100; // approximate; we'll count from blocks
+
+function goTo(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function beginAssessment() {
+  const name = document.getElementById('fi-name').value.trim();
+  const role = document.getElementById('fi-role').value.trim();
+  if (!name || !role) { alert('Por favor, preencha nome e cargo.'); return; }
+  state.name = name;
+  state.role = role;
+  state.dept = document.getElementById('fi-dept').value.trim();
+  state.company = document.getElementById('fi-company').value.trim();
+  state.email = document.getElementById('fi-email').value.trim();
+  state.tenure = document.getElementById('fi-tenure').value;
+  state.manager = document.getElementById('fi-manager').value.trim();
+  state.blockIdx = 0;
+  state.answers = {};
+  renderBlock();
+  goTo('view-assess');
+}
+
+// Count total questions
+function countTotalQ() {
+  let n = 0;
+  BLOCKS.forEach(b => { n += b.type === 'choice' ? 1 : b.items.length; });
+  return n;
+}
+// Count answered up to current block
+function countAnsweredSoFar() {
+  let n = 0;
+  for (let i = 0; i < state.blockIdx; i++) {
+    const b = BLOCKS[i];
+    n += b.type === 'choice' ? 1 : b.items.length;
+  }
+  return n;
+}
+
+function updateProgress() {
+  const total = countTotalQ();
+  const done = countAnsweredSoFar();
+  const pct = Math.round((done / total) * 100);
+  const circ = 2 * Math.PI * 23; // r=23
+  const offset = circ - (pct / 100) * circ;
+  document.getElementById('progress-ring').style.strokeDashoffset = offset;
+  document.getElementById('progress-ring-pct').textContent = pct + '%';
+  document.getElementById('assess-q-label').textContent = `Questão ${done + 1} de ${total}`;
+  const b = BLOCKS[state.blockIdx];
+  document.getElementById('assess-section-label').textContent = b.section;
+}
+
+function renderBlock() {
+  updateProgress();
+  const b = BLOCKS[state.blockIdx];
+  const isLast = state.blockIdx === BLOCKS.length - 1;
+  document.getElementById('btn-q-next').textContent = isLast ? 'Ver Relatório →' : 'Próximo →';
+  document.getElementById('btn-q-back').style.visibility = state.blockIdx === 0 ? 'hidden' : 'visible';
+
+  let html = '';
+  const dimColor = DIMS[b.dim || b.items?.[0]?.dim]?.color || '#333';
+  const dimName = DIMS[b.dim || b.items?.[0]?.dim]?.name || b.section;
+
+  html += `<div class="section-badge" style="background:${dimColor}22;color:${dimColor};border:1.5px solid ${dimColor}44">
+    ${b.section}
+  </div>`;
+
+  if (b.type === 'choice') {
+    html += `<div class="q-number">Questão de múltipla escolha – escolha a opção que melhor descreve você</div>`;
+    html += `<div class="q-text">${b.text}</div>`;
+    html += `<div class="opts-list">`;
+    const letters = ['A','B','C','D'];
+    b.opts.forEach((o, i) => {
+      const saved = state.answers[state.blockIdx];
+      const sel = saved?.optIdx === i;
+      html += `<button class="opt-btn${sel ? ' selected' : ''}" onclick="selectChoice(${i}, this)">
+        <span class="opt-letter">${letters[i]}</span>${o.t}
+      </button>`;
+    });
+    html += `</div>`;
+  } else {
+    // scale block
+    html += `<div class="q-subtitle">${b.instruction}</div>`;
+    html += `<div class="scale-legend"><span>1 = Discordo totalmente</span><span>5 = Concordo totalmente</span></div>`;
+    html += `<div class="scale-q">`;
+    b.items.forEach((item, i) => {
+      const saved = state.answers[state.blockIdx];
+      const selVal = saved?.vals?.[i] ?? 0;
+      html += `<div class="scale-row" id="srow-${i}">
+        <div class="scale-label">${item.t}</div>
+        <div class="scale-btns">
+          ${[1,2,3,4,5].map(v => `<button class="scale-btn${selVal===v?' active':''}" onclick="selectScale(${i},${v},this)">${v}</button>`).join('')}
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  document.getElementById('assess-content').innerHTML = html;
+  checkBlockComplete();
+}
+
+function selectChoice(idx, btn) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.answers[state.blockIdx] = { optIdx: idx };
+  checkBlockComplete();
+}
+
+function selectScale(itemIdx, val, btn) {
+  const rowBtns = btn.closest('.scale-row').querySelectorAll('.scale-btn');
+  rowBtns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (!state.answers[state.blockIdx]) state.answers[state.blockIdx] = { vals: {} };
+  state.answers[state.blockIdx].vals[itemIdx] = val;
+  checkBlockComplete();
+}
+
+function checkBlockComplete() {
+  const b = BLOCKS[state.blockIdx];
+  let done = false;
+  if (b.type === 'choice') {
+    done = state.answers[state.blockIdx]?.optIdx !== undefined;
+  } else {
+    const vals = state.answers[state.blockIdx]?.vals || {};
+    done = Object.keys(vals).length === b.items.length;
+  }
+  document.getElementById('btn-q-next').disabled = !done;
+}
+
+function nextBlock() {
+  if (state.blockIdx < BLOCKS.length - 1) {
+    state.blockIdx++;
+    renderBlock();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    goTo('view-loading');
+    setTimeout(generateReport, 1800);
+  }
+}
+
+function prevBlock() {
+  if (state.blockIdx > 0) {
+    state.blockIdx--;
+    renderBlock();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ══════════════════════════════════════════════
+// SCORE CALCULATION
+// ══════════════════════════════════════════════
+function calcScores() {
+  const raw = { D:[], I:[], S:[], C:[], E:[], R:[], M:[] };
+
+  BLOCKS.forEach((b, bi) => {
+    const ans = state.answers[bi];
+    if (!ans) return;
+
+    if (b.type === 'choice') {
+      const score = b.opts[ans.optIdx]?.s ?? 3;
+      // normalize to 0-100
+      raw[b.dim].push(((score - 1) / 4) * 100);
+    } else {
+      b.items.forEach((item, i) => {
+        let val = ans.vals?.[i] ?? 3;
+        if (item.r) val = 6 - val; // reverse score
+        raw[item.dim].push(((val - 1) / 4) * 100);
+      });
+    }
+  });
+
+  const scores = {};
+  Object.keys(raw).forEach(d => {
+    const arr = raw[d];
+    scores[d] = arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 50;
+  });
+  return scores;
+}
+
+// ══════════════════════════════════════════════
+// REPORT GENERATION
+// ══════════════════════════════════════════════
+function generateReport() {
+  const scores = calcScores();
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const primary = sorted[0][0];
+  const secondary = sorted[1][0];
+
+  const date = new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+
+  const PROFILES = {
+    D: {
+      emoji:'🦁', title:'Dominante', archetype:'O Executor Implacável',
+      headline:'Alta assertividade, orientação a resultados e liderança direta.',
+      desc:`<strong>${state.name}</strong> apresenta perfil predominantemente <strong>Dominante</strong> — caracterizado por tomada de decisão ágil, assertividade elevada e foco intenso em resultados. Pessoas com esse perfil prosperam em ambientes desafiadores, têm natural inclinação à liderança e não recuam diante de conflitos ou adversidades. São motivadas por poder, conquista e superação de limites.`,
+      strengths:['Tomada de decisão rápida mesmo sob pressão', 'Liderança natural e carisma de autoridade', 'Alta produtividade e orientação a resultados', 'Coragem para inovar e assumir riscos calculados', 'Capacidade de executar em cenários complexos'],
+      gaps:['Pode ser autoritário e pouco empático', 'Dificuldade em ouvir e considerar opiniões divergentes', 'Impaciência com processos e pessoas mais lentas', 'Risco de microgestão por dificuldade em delegar'],
+      tips:[
+        {i:'🎧', t:'Pratique a escuta ativa: antes de responder, parafraseie o que ouviu para garantir compreensão real.'},
+        {i:'⏸️', t:'Crie rituais de pausa antes de decisões críticas – a velocidade é força, mas a reflexão é sabedoria.'},
+        {i:'🤝', t:'Invista no desenvolvimento individual de cada membro da equipe, não apenas nos resultados coletivos.'},
+        {i:'📊', t:'Busque um parceiro de perfil C para equilibrar velocidade de decisão com rigor e qualidade.'},
+        {i:'💬', t:'Solicite feedbacks regulares sobre seu estilo de liderança – a percepção dos outros é um dado valioso.'},
+      ],
+      leader:'Líder orientado a resultados, define metas ousadas e cobra alta performance. Funciona melhor quando tem autonomia e equipes capazes de executar. Precisa desenvolver paciência e habilidade de desenvolvimento de pessoas.',
+      team:'Impulsiona a equipe para frente. Pode gerar tensão se não respeitar processos e contribuições individuais. Valioso em momentos de crise ou de virada.',
+      comm:'Seja direto e vai ao ponto. Apresente desafios e resultados concretos. Evite rodeios e excesso de contexto emocional. Mostre impacto nos números.',
+      careers:['CEO / Diretor Executivo', 'Gerente de Vendas', 'Empreendedor', 'Gestor de Projetos Críticos', 'Líder de Operações'],
+    },
+    I: {
+      emoji:'⭐', title:'Influente', archetype:'O Catalisador Humano',
+      headline:'Alta sociabilidade, entusiasmo contagiante e capacidade de mobilizar pessoas.',
+      desc:`<strong>${state.name}</strong> apresenta perfil predominantemente <strong>Influente</strong> — marcado por extroversão, otimismo e habilidade excepcional de comunicação e engajamento. Pessoas com esse perfil são naturalmente carismáticas, criam conexões com facilidade e inspiram outros por meio de sua energia e visão positiva. São motivadas por reconhecimento, interação social e o desejo de impactar positivamente as pessoas ao redor.`,
+      strengths:['Comunicação carismática e persuasiva', 'Capacidade de engajar e motivar equipes', 'Criatividade e geração constante de ideias', 'Construção de relacionamentos amplos e diversificados', 'Habilidade de vender visões e inspirar ação'],
+      gaps:['Dificuldade com foco, organização e entrega no prazo', 'Pode prometer mais do que consegue cumprir', 'Excesso de otimismo pode mascarar riscos reais', 'Sensibilidade a críticas pode gerar defensividade'],
+      tips:[
+        {i:'🎯', t:'Use ferramentas de gestão do tempo (blocos de foco, time-boxing) para transformar energia em entrega.'},
+        {i:'📋', t:'Crie listas diárias de prioridades e comprometa-se com apenas 3 grandes entregas por dia.'},
+        {i:'📊', t:'Aprenda a quantificar suas ideias: boas ideias com números se tornam projetos; sem números, ficam sonhos.'},
+        {i:'🧘', t:'Desenvolva a habilidade de ouvir profundamente antes de responder – a escuta ativa potencializa seu carisma.'},
+        {i:'🤲', t:'Busque um parceiro de perfil C ou S para complementar sua visão com execução e estabilidade.'},
+      ],
+      leader:'Líder inspirador e visionário. Cria cultura positiva e alto engajamento. Precisa de um time complementar para garantir execução e qualidade. Excelente para frentes de mudança cultural e abertura de novos mercados.',
+      team:'É a energia da equipe. Levanta o moral, cria conexões e mantém o espírito elevado. Pode dispersar se não houver foco claro e estrutura de acompanhamento.',
+      comm:'Use reconhecimento e entusiasmo. Deixe espaço para histórias e criatividade. Apresente impacto nas pessoas, não apenas em números. Celebre pequenas vitórias.',
+      careers:['Liderança de Marketing', 'Vendas e Desenvolvimento de Negócios', 'RH e Cultura Organizacional', 'Relações Públicas', 'Coaching e Desenvolvimento'],
+    },
+    S: {
+      emoji:'🌿', title:'Estável', archetype:'O Pilar da Equipe',
+      headline:'Alta empatia, consistência, lealdade e capacidade de criar ambientes de confiança.',
+      desc:`<strong>${state.name}</strong> apresenta perfil predominantemente <strong>Estável</strong> — caracterizado por paciência, lealdade profunda e empatia genuína. Pessoas com esse perfil são o sustentáculo emocional das equipes, criando ambientes de confiança, segurança psicológica e harmonia. São motivadas por estabilidade, relacionamentos duradouros e pelo desejo de apoiar o crescimento das pessoas ao redor.`,
+      strengths:['Empatia genuína e escuta ativa profunda', 'Lealdade e confiabilidade inabaláveis', 'Habilidade de mediar e resolver conflitos com diplomacia', 'Consistência e previsibilidade nas entregas', 'Criação de ambiente psicologicamente seguro para a equipe'],
+      gaps:['Dificuldade em se posicionar com assertividade', 'Resistência a mudanças rápidas e disruptivas', 'Evita conflitos necessários para proteger relacionamentos', 'Pode postergar decisões difíceis por excesso de consideração'],
+      tips:[
+        {i:'💪', t:'Pratique o "não assertivo": escolha uma situação por semana para recusar algo que vai contra suas prioridades.'},
+        {i:'🔄', t:'Enquadre mudanças como oportunidade de construir algo novo, mantendo o que é valioso do passado.'},
+        {i:'🗣️', t:'Compartilhe sua opinião em reuniões proativamente – sua perspectiva é valiosa e precisa ser ouvida.'},
+        {i:'⚡', t:'Estabeleça prazos pessoais mais apertados para evitar a procrastinação de decisões difíceis.'},
+        {i:'🎯', t:'Defina claramente onde você pode ser flexível e onde seus limites são inegociáveis – e comunique isso.'},
+      ],
+      leader:'Líder servidor e colaborativo. Cria times coesos e psicologicamente seguros. Excele no desenvolvimento individual de pessoas. Precisa desenvolver assertividade para momentos de crise e tomada de decisões difíceis.',
+      team:'A âncora emocional e o conector humano da equipe. Garante que ninguém fique para trás e que o clima seja sempre saudável. Valioso em projetos de longo prazo que exigem consistência.',
+      comm:'Seja paciente, reconheça suas contribuições individuais. Mantenha previsibilidade e confiança. Ofereça contexto emocional e impacto nas relações. Evite surpresas e pressão excessiva.',
+      careers:['Gestão de Pessoas / RH', 'Psicologia Organizacional', 'Ensino e Treinamento', 'Atendimento ao Cliente', 'Liderança de Equipes Operacionais'],
+    },
+    C: {
+      emoji:'🔬', title:'Analítico', archetype:'O Guardião da Excelência',
+      headline:'Alta precisão, rigor analítico e comprometimento inabalável com a qualidade.',
+      desc:`<strong>${state.name}</strong> apresenta perfil predominantemente <strong>Analítico / Conformista</strong> — marcado por pensamento crítico, alta exigência com qualidade e habilidade de analisar situações complexas com profundidade. Pessoas com esse perfil são especialistas naturais que garantem que tudo seja feito da forma correta, com dados sólidos e processos bem estruturados. São motivadas por excelência, precisão e a satisfação de entregar algo impecável.`,
+      strengths:['Análise profunda e pensamento sistêmico', 'Rigor e precisão que minimizam erros críticos', 'Capacidade de identificar riscos antes que se materializem', 'Planejamento detalhado com critérios claros de qualidade', 'Expertise técnica profunda em sua área de atuação'],
+      gaps:['Paralisia por análise – pode travar em excesso de dados', 'Dificuldade em tomar decisões rápidas com informação incompleta', 'Pode ser excessivamente crítico com si mesmo e com outros', 'Dificuldade em delegar por medo de perda de qualidade'],
+      tips:[
+        {i:'⏱️', t:'Estabeleça "prazos de decisão" – defina que uma decisão será tomada com os dados disponíveis até X horas.'},
+        {i:'💬', t:'Desenvolva habilidades interpessoais: o "como" você comunica é tão importante quanto o "o quê" você comunica.'},
+        {i:'✅', t:'Pratique o "bom suficiente consciente" – nem toda entrega precisa ser perfeita; calibre o nível adequado.'},
+        {i:'🤲', t:'Confie mais na intuição e experiência da equipe, mesmo quando os dados não estão 100% completos.'},
+        {i:'🌟', t:'Reconheça contribuições emocionais da equipe, não apenas as técnicas – isso fortalece o engajamento.'},
+      ],
+      leader:'Líder técnico de alta excelência. Garante padrão de qualidade e processos robustos. Precisa desenvolver habilidades de gestão de pessoas e tolerância a ambiguidade para exercer liderança plena.',
+      team:'O garantidor da qualidade do grupo. Identifica riscos e erros antes que se tornem problemas críticos. Pode desacelerar o time em momentos que exigem velocidade.',
+      comm:'Use dados, lógica e precisão. Dê tempo para processar as informações. Evite ambiguidade e promessas sem embasamento. Apresente fatos antes de opiniões.',
+      careers:['Finanças e Controladoria', 'TI e Desenvolvimento de Sistemas', 'P&D e Inovação Técnica', 'Auditoria e Compliance', 'Gestão da Qualidade'],
+    },
+    E: {
+      emoji:'💡', title:'Emocionalmente Inteligente', archetype:'O Mestre das Relações',
+      headline:'Alta capacidade de compreender, gerenciar e usar emoções de forma construtiva.',
+      desc:`<strong>${state.name}</strong> demonstra elevado nível de <strong>Inteligência Emocional</strong> — compreende suas próprias emoções, autorregula suas reações, empatiza com profundidade e navega relacionamentos complexos com maestria. Esse fator potencializa todos os outros perfis DISC, tornando a liderança mais eficaz e os relacionamentos mais sólidos.`,
+      strengths:['Autoconhecimento emocional profundo', 'Autorregulação em situações de alta pressão', 'Empatia genuína que cria conexão e confiança', 'Habilidade de leitura de grupo e dinâmicas sociais', 'Gestão construtiva de conflitos e crises'],
+      gaps:['Pode absorver emocionalmente as dores alheias (contágio emocional)', 'Risco de superanalisar situações simples', 'Pode evitar conflitos necessários para preservar harmonia', 'Alta sensibilidade pode impactar decisões que requerem frieza'],
+      tips:[
+        {i:'📓', t:'Mantenha um diário emocional para mapear padrões e gatilhos ao longo do tempo.'},
+        {i:'⚡', t:'Aprenda a diferenciar empatia de responsabilidade – você pode sentir a dor do outro sem carregar seu fardo.'},
+        {i:'🧠', t:'Desenvolva habilidades de pensamento crítico para equilibrar a análise emocional com a razão.'},
+        {i:'🤝', t:'Use sua IE para fazer feedbacks de alto impacto – é uma habilidade rara e extremamente valiosa.'},
+      ],
+      leader:'A IE é o multiplicador de qualquer estilo de liderança. Líderes com alta IE constroem times mais engajados, resilientes e produtivos. Use-a conscientemente como ferramenta de gestão.',
+      team:'Cria segurança psicológica e confiança genuína no grupo. Detecta tensões antes que explodas e age preventivamente.',
+      comm:'Use a IE para adaptar sua comunicação a cada pessoa. Você naturalmente percebe o que está por trás das palavras – use isso com ética e cuidado.',
+      careers:['Liderança em qualquer área', 'RH e Gestão de Talentos', 'Coaching Executivo', 'Mediação e Negociação', 'Desenvolvimento Organizacional'],
+    },
+    R: {
+      emoji:'🏔️', title:'Resiliente', archetype:'O Antifragil',
+      headline:'Alta capacidade de recuperação, adaptação e performance sob pressão extrema.',
+      desc:`<strong>${state.name}</strong> demonstra <strong>Alta Resiliência</strong> — capacidade de absorver choques, se recuperar de fracassos e manter a performance mesmo em cenários adversos. Profissionais resilientes são ativos estratégicos em momentos de crise e mudança, pois mantêm a estabilidade e inspiram confiança quando a equipe mais precisa.`,
+      strengths:['Recuperação rápida após fracassos e adversidades', 'Manutenção de performance sob pressão intensa', 'Otimismo realista que inspira e estabiliza a equipe', 'Adaptabilidade a mudanças de cenário e contexto', 'Aprendizagem acelerada com experiências difíceis'],
+      gaps:['Pode minimizar o impacto emocional de situações difíceis nos outros', 'Risco de não buscar suporte quando realmente precisa', 'Pode subestimar sinais de burnout por excesso de confiança', 'A fortaleza pode criar uma percepção de frieza ou distanciamento'],
+      tips:[
+        {i:'🌱', t:'Pratique o autocuidado mesmo quando está bem – resiliência se constrói antes da crise, não durante.'},
+        {i:'🤝', t:'Crie redes de suporte genuínas – profissionais resilientes não são solitários, são bem conectados.'},
+        {i:'📊', t:'Monitore seus sinais de estresse cronicamente, não apenas em crises agudas.'},
+        {i:'💬', t:'Compartilhe sua jornada de superação com a equipe – histórias de resiliência são ferramentas poderosas de liderança.'},
+      ],
+      leader:'É o porto seguro da equipe em momentos de crise. Sua estabilidade emocional é um recurso de liderança. Use-a conscientemente, mas não deixe que ela mascare vulnerabilidades reais.',
+      team:'Estabiliza o grupo em momentos de pressão. Sua postura positiva e firme impacta coletivamente o moral da equipe.',
+      comm:'Compartilhe sua perspectiva de superação sem minimizar a realidade dos outros. "Vai passar" é mais poderoso acompanhado de um plano concreto.',
+      careers:['Gestão de Crise', 'Empreendedorismo', 'Áreas Operacionais de Alta Pressão', 'Liderança em Transformação', 'Qualquer área em cenários de alta turbulência'],
+    },
+    M: {
+      emoji:'🧭', title:'Orientado por Valores', archetype:'O Arquiteto de Propósito',
+      headline:'Forte alinhamento entre valores pessoais, propósito e atuação profissional.',
+      desc:`<strong>${state.name}</strong> demonstra forte <strong>Orientação por Valores e Propósito</strong> — suas escolhas profissionais são guiadas por convicções profundas e pelo desejo de contribuir com algo maior do que metas e resultados imediatos. Profissionais com esse perfil são naturalmente engajados quando encontram alinhamento cultural, e tendem a ser defensores autênticos dos valores da organização.`,
+      strengths:['Engajamento genuíno e sustentado no longo prazo', 'Integridade e consistência entre discurso e prática', 'Capacidade de inspirar pelo exemplo e pelo propósito', 'Alto comprometimento com a missão organizacional', 'Resistência natural à cultura tóxica e antiética'],
+      gaps:['Pode ser inflexível quando valores são ameaçados', 'Risco de idealismo que desconsidera realidades pragmáticas', 'Pode gerar conflitos com lideranças que contradizem o propósito', 'Dificuldade de adaptação a culturas muito diferentes dos seus valores'],
+      tips:[
+        {i:'🧭', t:'Articule claramente seus valores para líderes e colegas – transparência de propósito gera alinhamento genuíno.'},
+        {i:'🔄', t:'Aprenda a distinguir o que é inegociável dos valores do que é apenas preferência pessoal.'},
+        {i:'💼', t:'Use seu propósito como ferramenta de liderança: conecte o trabalho da equipe a um impacto maior e concreto.'},
+        {i:'📖', t:'Documente seus valores e use-os como bússola explícita nas suas decisões difíceis.'},
+      ],
+      leader:'Lidera pelo exemplo e pelo propósito. Cria culturas de alta integridade. Precisa equilibrar idealismo com pragmatismo para manter influência em contextos complexos.',
+      team:'É a consciência ética do grupo. Mantém o time alinhado ao que é certo, mesmo sob pressão por resultados.',
+      comm:'Conecte cada tarefa a um propósito maior. Reconheça valores nos comportamentos dos outros. Use o "porquê" antes do "o quê" e do "como".',
+      careers:['Liderança em ESG e Sustentabilidade', 'Gestão de Cultura Organizacional', 'ONGs e Impacto Social', 'Desenvolvimento Organizacional', 'Qualquer liderança que valorize integridade'],
+    },
+  };
+
+  function levelLabel(pct) {
+    if (pct >= 80) return 'Muito Alto';
+    if (pct >= 65) return 'Alto';
+    if (pct >= 45) return 'Moderado';
+    if (pct >= 30) return 'Baixo';
+    return 'Muito Baixo';
+  }
+  function getColor(dim) { return DIMS[dim].color; }
+  function getLight(dim) { return DIMS[dim].light; }
+
+  // Build radar SVG (simple polygon)
+  function buildRadar(scores) {
+    const keys = ['D','I','S','C','E','R','M'];
+    const labels = ['D','I','S','C','IE','V','R'];
+    const cx = 150, cy = 150, r = 120;
+    const n = keys.length;
+    const points = keys.map((k, i) => {
+      const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+      const val = scores[k] / 100;
+      return [cx + r * val * Math.cos(angle), cy + r * val * Math.sin(angle)];
+    });
+    const gridPoints = (frac) => keys.map((_, i) => {
+      const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+      return `${cx + r * frac * Math.cos(angle)},${cy + r * frac * Math.sin(angle)}`;
+    }).join(' ');
+    const polyPts = points.map(p => p.join(',')).join(' ');
+    const axisLines = keys.map((_, i) => {
+      const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+      return `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(angle)}" y2="${cy + r * Math.sin(angle)}" stroke="#E2DDD4" stroke-width="1"/>`;
+    }).join('');
+    const labelEls = keys.map((k, i) => {
+      const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+      const lx = cx + (r + 22) * Math.cos(angle);
+      const ly = cy + (r + 22) * Math.sin(angle);
+      return `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="${getColor(k)}" font-family="Outfit,sans-serif">${labels[i]}</text>`;
+    }).join('');
+    const dots = points.map(([px,py], i) => `<circle cx="${px}" cy="${py}" r="5" fill="${getColor(keys[i])}"/>`).join('');
+
+    return `<svg width="300" height="300" viewBox="0 0 300 300">
+      <polygon points="${gridPoints(0.25)}" fill="none" stroke="#E2DDD4" stroke-width="1"/>
+      <polygon points="${gridPoints(0.5)}" fill="none" stroke="#E2DDD4" stroke-width="1"/>
+      <polygon points="${gridPoints(0.75)}" fill="none" stroke="#E2DDD4" stroke-width="1"/>
+      <polygon points="${gridPoints(1)}" fill="none" stroke="#E2DDD4" stroke-width="1"/>
+      ${axisLines}
+      <polygon points="${polyPts}" fill="#0D0D0D22" stroke="#0D0D0D" stroke-width="2"/>
+      ${dots}
+      ${labelEls}
+    </svg>`;
+  }
+
+  const p = PROFILES[primary];
+  const topScores = sorted.slice(0, 3);
+
+  const html = `
+    <div class="report-hero fade-up">
+      <div class="report-date">${date}</div>
+      <div class="report-eyebrow">Relatório de Perfil Comportamental 360°</div>
+      <div class="report-name">${state.name}</div>
+      <div class="report-role-line">
+        ${state.role}${state.dept ? ' · ' + state.dept : ''}${state.company ? ' · ' + state.company : ''}
+        ${state.manager ? ' | Avaliador: ' + state.manager : ''}
+      </div>
+      <div class="profile-type-badge">
+        ${p.emoji} ${p.archetype} &nbsp;·&nbsp; Perfil Primário: <strong>${DIMS[primary].name}</strong>
+        &nbsp;·&nbsp; Secundário: ${PROFILES[secondary].emoji} ${DIMS[secondary].name}
+      </div>
+    </div>
+
+    <!-- SCORE CARDS -->
+    <div class="score-grid fade-up delay-1">
+      ${sorted.map(([d, v]) => `
+        <div class="score-card ${d}">
+          <div class="sc-header">
+            <div class="sc-letter ${d}">${d === 'E' ? 'IE' : d === 'M' ? 'V' : d === 'R' ? 'R' : d}</div>
+            <div><div class="sc-name">${DIMS[d].name}</div><div class="sc-sub">${PROFILES[d].title}</div></div>
+          </div>
+          <div class="sc-pct">${v}%</div>
+          <div class="sc-bar"><div class="sc-bar-fill ${d}" style="width:${v}%"></div></div>
+          <div class="sc-level">${levelLabel(v)}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- RADAR -->
+    <div class="radar-card fade-up delay-2">
+      <div class="radar-title">Mapa de Perfil Comportamental</div>
+      <div class="radar-wrap">
+        ${buildRadar(scores)}
+        <div class="radar-legend">
+          ${sorted.map(([d,v]) => `
+            <div class="radar-legend-item">
+              <div class="radar-dot" style="background:${getColor(d)}"></div>
+              <span><strong style="color:${getColor(d)}">${DIMS[d].name}</strong> — ${v}% · ${levelLabel(v)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- PERFIL DOMINANTE -->
+    <div class="r-section fade-up delay-2">
+      <div class="r-section-title">
+        Perfil Dominante
+        <span class="r-tag" style="background:${getColor(primary)}">${p.emoji} ${p.title}</span>
+      </div>
+      <p class="r-p">${p.desc}</p>
+      <p class="r-p">O fator secundário de <strong>${DIMS[secondary].name}</strong> (${scores[secondary]}%) complementa esse perfil: ${getCombinedNarrative(primary, secondary, state.name)}.</p>
+      <div class="trait-chips">
+        ${[...PROFILES[primary].strengths.slice(0,3), ...PROFILES[secondary].strengths.slice(0,2)].map((t,i) =>
+          `<span class="chip ${i < 3 ? primary : secondary}">${t}</span>`
+        ).join('')}
+      </div>
+    </div>
+
+    <!-- PONTOS FORTES E ATENÇÃO -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Pontos Fortes & Pontos de Desenvolvimento</div>
+      <div class="two-col">
+        <div class="col-box plus">
+          <h4>✓ Principais Forças</h4>
+          <ul>${p.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div class="col-box minus">
+          <h4>△ Pontos de Atenção</h4>
+          <ul>${p.gaps.map(g => `<li>${g}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIMENSÕES DETALHADAS -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Análise Detalhada por Dimensão</div>
+      ${sorted.map(([d, v]) => `
+        <div style="margin-bottom:14px;">
+          <div class="gauge-row">
+            <div class="gauge-label" style="color:${getColor(d)}; font-weight:600;">
+              ${DIMS[d].name} (${PROFILES[d].emoji})
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" style="width:${v}%; background:${getColor(d)};"></div>
+            </div>
+            <div class="gauge-val">${v}%</div>
+          </div>
+          <div style="font-size:13px; color:#666; padding-left:0; margin-bottom:4px;">
+            <strong>${levelLabel(v)}</strong> · ${PROFILES[d].headline}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- IE E RESILIÊNCIA -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">
+        Inteligência Emocional & Resiliência
+        <span class="r-tag" style="background:${getColor('E')}">IE ${scores.E}%</span>
+        <span class="r-tag" style="background:${getColor('R')}">R ${scores.R}%</span>
+      </div>
+      <p class="r-p">${getIENarrative(scores.E, scores.R, state.name)}</p>
+      <p class="r-p">${getResNarrative(scores.R, primary, state.name)}</p>
+    </div>
+
+    <!-- VALORES -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">
+        Valores & Propósito
+        <span class="r-tag" style="background:${getColor('M')}">V ${scores.M}%</span>
+      </div>
+      <p class="r-p">${getValuesNarrative(scores.M, state.name)}</p>
+    </div>
+
+    <!-- COMO LIDERAR -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Como Liderar & Engajar este Perfil</div>
+      <p class="r-p"><strong>🎯 Como líder:</strong> ${p.leader}</p>
+      <p class="r-p"><strong>👥 Em equipe:</strong> ${p.team}</p>
+      <p class="r-p"><strong>💬 Como se comunicar:</strong> ${p.comm}</p>
+    </div>
+
+    <!-- PDI -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Plano de Desenvolvimento Individual (PDI)</div>
+      <p class="r-p">Com base no perfil identificado, recomendamos as seguintes ações de desenvolvimento para <strong>${state.name}</strong>:</p>
+      <div class="tip-items">
+        ${p.tips.map(t => `<div class="tip-item"><div class="tip-icon">${t.i}</div><div class="tip-text">${t.t}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <!-- COMPATIBILIDADE -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Compatibilidade com outros Perfis DISC</div>
+      <div class="compat-grid">${getCompatibility(primary, PROFILES)}</div>
+    </div>
+
+    <!-- CARREIRA -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Funções & Ambientes Ideais</div>
+      <p class="r-p">Baseado no perfil comportamental identificado, as funções e contextos abaixo tendem a potencializar os talentos naturais de <strong>${state.name}</strong>:</p>
+      <div class="career-grid">
+        ${p.careers.map(c => `<div class="career-card"><h5>${c}</h5></div>`).join('')}
+      </div>
+    </div>
+
+    <!-- CONCLUSÃO -->
+    <div class="r-section fade-up">
+      <div class="r-section-title">Síntese & Conclusão</div>
+      <p class="r-p">${getConclusionNarrative(primary, secondary, scores, state.name, state.role)}</p>
+      <div class="trait-chips" style="margin-top:16px;">
+        <span class="chip ${primary}">${p.emoji} ${DIMS[primary].name}: ${scores[primary]}%</span>
+        <span class="chip ${secondary}">${PROFILES[secondary].emoji} ${DIMS[secondary].name}: ${scores[secondary]}%</span>
+        <span class="chip E">💡 IE: ${scores.E}%</span>
+        <span class="chip R">🏔️ Resiliência: ${scores.R}%</span>
+        <span class="chip M">🧭 Valores: ${scores.M}%</span>
+      </div>
+    </div>
+
+    <div class="report-actions">
+      <button class="btn-action btn-secondary-action" onclick="newAssessment()">← Nova Avaliação</button>
+      <button class="btn-action btn-primary-action" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+    </div>
+  `;
+
+  document.getElementById('report-content').innerHTML = html;
+  goTo('view-report');
+}
+
+// ══════════════════════════════════════════════
+// NARRATIVE HELPERS
+// ══════════════════════════════════════════════
+function getCombinedNarrative(p, s, name) {
+  const map = {
+    DI: `${name} une assertividade com carisma, criando uma liderança que tanto impulsiona resultados quanto inspira e mobiliza pessoas`,
+    DS: `${name} equilibra resultados com cuidado pelas pessoas, sendo firme nas decisões mas sensível ao impacto humano`,
+    DC: `${name} combina velocidade de decisão com rigor analítico, entregando resultados de alto padrão com menor margem de erro`,
+    ID: `${name} é altamente enérgico e orientado a conquistas, influenciando com carisma enquanto mantém foco no que importa`,
+    IS: `${name} cria conexões humanas profundas, combinando o entusiasmo de inspirar com o cuidado genuíno de apoiar`,
+    IC: `${name} gera ideias inovadoras e as estrutura com cuidado analítico, combinando criatividade com qualidade`,
+    SD: `${name} é tranquilo e consistente, mas determinado quando necessário — constrói confiança e entrega resultados`,
+    SI: `${name} é um colaborador excepcional — empático, comunicativo e sempre presente para apoiar e motivar`,
+    SC: `${name} é altamente confiável e meticuloso — faz com qualidade, sem pressa e com atenção plena`,
+    CD: `${name} une rigor técnico com capacidade de agir — analisa profundamente e decide com convicção`,
+    CI: `${name} é técnico e comunicativo — explica o complexo com clareza e conecta pessoas pelo conhecimento`,
+    CS: `${name} garante excelência com empatia — cria processos que funcionam para todos e geram confiança`,
+  };
+  return map[p + s] || `${name} apresenta uma combinação equilibrada que potencializa ambas as dimensões`;
+}
+
+function getIENarrative(ieScore, rScore, name) {
+  if (ieScore >= 75) return `${name} demonstra <strong>Inteligência Emocional muito desenvolvida</strong>. Tem clareza sobre suas próprias emoções, consegue autorregular suas reações sob pressão e demonstra empatia genuína em suas interações. Essa competência é um multiplicador de liderança: profissionais com alta IE constroem times mais engajados, resilientes e psicologicamente seguros.`;
+  if (ieScore >= 55) return `${name} apresenta <strong>Inteligência Emocional em nível intermediário</strong>. Tem bom autoconhecimento e empatia, com espaço para desenvolver especialmente a autorregulação em situações de alta pressão e a gestão construtiva de conflitos.`;
+  return `${name} demonstra <strong>Inteligência Emocional em desenvolvimento</strong>. Investir nessa dimensão trará retornos significativos em liderança e relacionamentos. Recomendamos desenvolvimento focado em autoconhecimento, escuta ativa e gestão de conflitos.`;
+}
+
+function getResNarrative(rScore, primary, name) {
+  if (rScore >= 75) return `Em termos de <strong>Resiliência</strong>, ${name} demonstra alta capacidade de se recuperar de adversidades e manter performance mesmo em cenários desafiadores. Esse ativo é especialmente valioso em contextos de mudança e pressão organizacional.`;
+  if (rScore >= 50) return `A <strong>Resiliência</strong> de ${name} está em nível moderado. Consegue atravessar períodos difíceis, mas pode se beneficiar de estratégias mais estruturadas de gestão do estresse e autocuidado para manter consistência em crises prolongadas.`;
+  return `A dimensão de <strong>Resiliência</strong> de ${name} indica área prioritária de desenvolvimento. Recomendamos suporte em gestão do estresse, estratégias de recuperação emocional e construção de redes de suporte.`;
+}
+
+function getValuesNarrative(mScore, name) {
+  if (mScore >= 75) return `${name} apresenta <strong>forte orientação por valores e propósito</strong>. Suas escolhas profissionais são guidadas por convicções profundas e pelo desejo de contribuir com algo maior do que resultados imediatos. O alinhamento com a cultura e valores da organização é um fator crítico para seu engajamento e retenção.`;
+  if (mScore >= 50) return `${name} demonstra <strong>orientação por valores em nível moderado</strong>. Equilibra bem pragmatismo com propósito, sendo adaptável a diferentes culturas mas com preferências claras de ambiente e liderança.`;
+  return `${name} apresenta <strong>perfil mais pragmático</strong> em relação a valores e propósito. É flexível e adaptável, focando mais nos resultados concretos do que no alinhamento cultural profundo. Isso é uma força em contextos que exigem alta adaptabilidade.`;
+}
+
+function getCompatibility(primary, PROFILES) {
+  const compat = {
+    D: [
+      { with:'I', tag:'great', desc:'D+I: dupla de alta energia. O I traz leveza e comunicação ao D. Liderança inspiradora e com resultado.' },
+      { with:'C', tag:'great', desc:'D+C: velocidade com qualidade. O C garante rigor no que o D decide rápido. Alta performance.' },
+      { with:'S', tag:'good', desc:'D+S: resultados com cuidado. O S suaviza a intensidade do D e cuida do clima da equipe.' },
+      { with:'D', tag:'challenging', desc:'D+D: risco de conflito de liderança. Funciona bem com papéis muito claramente definidos.' },
+    ],
+    I: [
+      { with:'D', tag:'great', desc:'I+D: visão + execução. O D ancora o entusiasmo do I em resultados concretos.' },
+      { with:'S', tag:'great', desc:'I+S: harmonia e energia. O S equilibra o I com cuidado, consistência e empatia.' },
+      { with:'C', tag:'good', desc:'I+C: criatividade com rigor. O C estrutura as ideias do I e eleva a qualidade das entregas.' },
+      { with:'I', tag:'challenging', desc:'I+I: muita energia, pouca execução. Precisam de estrutura e foco externo para converter animação em resultado.' },
+    ],
+    S: [
+      { with:'I', tag:'great', desc:'S+I: coração da equipe. Combinação que cria ambientes de confiança e positividade genuína.' },
+      { with:'C', tag:'great', desc:'S+C: confiabilidade máxima. Entregam com qualidade, cuidado e consistência exemplar.' },
+      { with:'D', tag:'good', desc:'S+D: estabilidade com resultado. O D impulsiona o S a sair da zona de conforto com segurança.' },
+      { with:'S', tag:'challenging', desc:'S+S: muito harmônico, mas pode evitar decisões difíceis e mudanças necessárias.' },
+    ],
+    C: [
+      { with:'D', tag:'great', desc:'C+D: a dupla perfeita de execução. D decide rápido, C garante que está certo.' },
+      { with:'S', tag:'great', desc:'C+S: qualidade com humanidade. Processos sólidos com atenção genuína às pessoas.' },
+      { with:'I', tag:'good', desc:'C+I: análise com criatividade. O I expande as possibilidades que o C então estrutura.' },
+      { with:'C', tag:'challenging', desc:'C+C: excelência que pode paralisar. Dois perfis analíticos precisam de prazos firmes e decisões rápidas.' },
+    ],
+    E: [
+      { with:'D', tag:'great', desc:'IE+D: liderança com humanidade. A IE equilibra o foco em resultados com cuidado pelas pessoas.' },
+      { with:'I', tag:'great', desc:'IE+I: conexão profunda e inspiração. Uma combinação de alto impacto relacional.' },
+      { with:'S', tag:'great', desc:'IE+S: empatia amplificada. Criação de ambientes de segurança psicológica exemplar.' },
+      { with:'C', tag:'good', desc:'IE+C: equilíbrio entre emoção e razão. Complementares em análise e relacionamento.' },
+    ],
+    R: [
+      { with:'D', tag:'great', desc:'R+D: performance sob pressão. Combinação de alta entrega mesmo em cenários adversos.' },
+      { with:'I', tag:'good', desc:'R+I: otimismo fundamentado. Resiliência dá base para o entusiasmo do I se sustentar.' },
+      { with:'S', tag:'good', desc:'R+S: estabilidade sólida. Equipe que não entra em pânico e mantém consistência na crise.' },
+      { with:'C', tag:'good', desc:'R+C: análise sem paralisia. O R garante que a busca por dados não vire inação.' },
+    ],
+    M: [
+      { with:'S', tag:'great', desc:'V+S: propósito com cuidado. Profissional que contribui com impacto humano genuíno.' },
+      { with:'E', tag:'great', desc:'V+IE: liderança ética e empática. Combinação rara de alta integridade e conexão humana.' },
+      { with:'D', tag:'good', desc:'V+D: resultado com propósito. O D potencializa o impacto que o perfil de valores deseja criar.' },
+      { with:'I', tag:'good', desc:'V+I: inspiração com significado. Comunicação de propósito de forma energizante e motivadora.' },
+    ],
+  };
+  const items = compat[primary] || compat.D;
+  return items.map(c => `
+    <div class="compat-row">
+      <span class="compat-tag ${c.tag}">${c.tag === 'great' ? '✅ Excelente' : c.tag === 'good' ? '👍 Boa' : '⚡ Desafiador'}</span>
+      ${c.desc}
+    </div>
+  `).join('');
+}
+
+function getConclusionNarrative(primary, secondary, scores, name, role) {
+  const p1 = DIMS[primary].name;
+  const p2 = DIMS[secondary].name;
+  const ie = scores.E >= 70 ? 'elevada Inteligência Emocional' : scores.E >= 50 ? 'Inteligência Emocional em desenvolvimento' : 'Inteligência Emocional como área de investimento prioritário';
+  const res = scores.R >= 70 ? 'alta resiliência' : 'resiliência em desenvolvimento';
+  return `<strong>${name}</strong>, na função de <strong>${role}</strong>, apresenta um perfil comportamental com predominância em <strong>${p1}</strong> (${scores[primary]}%) e complementado por <strong>${p2}</strong> (${scores[secondary]}%). Esse perfil combinado posiciona ${name} como ${getCombinedLabel(primary, secondary)}. Ao longo da avaliação, identificamos ${ie}, ${res} e ${scores.M >= 65 ? 'forte alinhamento com valores e propósito' : 'perfil pragmático e adaptável em relação a valores'}. Para maximizar o potencial de ${name}, recomendamos ações de desenvolvimento focadas nas áreas de menor pontuação, especialmente ${getDevFocus(scores)}, além do fortalecimento das forças já identificadas como diferenciais competitivos. Este relatório deve ser utilizado como ferramenta de diálogo e desenvolvimento, nunca como rótulo definitivo — o comportamento humano é dinâmico e pode ser desenvolvido com intenção e prática.`;
+}
+
+function getCombinedLabel(p, s) {
+  const m = { DI:'um líder de alta performance com grande capacidade de engajar', DS:'um executor empático que combina resultado com cuidado pelas pessoas', DC:'um executor exigente que une velocidade com qualidade', ID:'um influenciador orientado a resultados', IS:'um conector humano de alta confiança', IC:'um criativo analítico de grande precisão', SD:'um colaborador resiliente com firmeza quando necessário', SI:'um catalisador de harmonia e energia positiva', SC:'um profissional de alta confiabilidade e rigor', CD:'um analista executivo de alta eficácia', CI:'um especialista comunicador de grande influência', CS:'um guardião de qualidade com profunda empatia' };
+  return m[p+s] || 'um profissional com combinação única e valiosa de competências';
+}
+
+function getDevFocus(scores) {
+  const sorted = Object.entries(scores).sort((a,b) => a[1]-b[1]);
+  const low = sorted.slice(0,2).map(([d]) => DIMS[d].name);
+  return low.join(' e ');
+}
+
+function newAssessment() {
+  state = { name:'',role:'',dept:'',company:'',email:'',tenure:'',manager:'', blockIdx:0, answers:{} };
+  ['fi-name','fi-role','fi-dept','fi-company','fi-email','fi-manager'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('fi-tenure').value = '';
+  goTo('view-home');
+}
+</script>
+</body>
+</html>
